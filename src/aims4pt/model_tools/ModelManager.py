@@ -11,9 +11,6 @@ import pandas as pd
 
 from aims4pt.utils import filter_oxides, normalize_column_names
 # print("Utils imported.")
-import aims4pt.model_tools.trained_model.OOD_detectors as OOD_detectors_package
-import aims4pt.model_tools.trained_model.Deviation_functions as Deviation_functions_package
-import aims4pt.model_tools.trained_model.SHAP as SHAP_package
 
 from aims4pt.toolkit_utils import get_file_path, load_pickle_compat
 
@@ -21,6 +18,8 @@ class BaseModelManager:
     """
     Handles model initialization, saving, loading, and prediction.
     """
+
+    trained_resource_package = "aims4pt.model_tools.trained_model"
 
     def __init__(self, model=None, standard_columns: Optional[Iterable[str]] = None, comments: Optional[str] = None):
         self.model = model
@@ -136,10 +135,10 @@ class BaseModelManager:
                 self.X_liq_all = pd.concat(
                     [self.X_liq_training, self.X_liq_test], axis=0)
                 self.X_liq_all.reset_index(drop=True, inplace=True)
-        shap_path = get_file_path(SHAP_package, f"{self.model_name}_{self.T_P}_shap_df_default.pkl")
-        feature_importance_path = get_file_path(SHAP_package, f"{self.model_name}_{self.T_P}_feature_importance_default.pkl")
-        Deviation_functions_path = get_file_path(Deviation_functions_package, f"{self.T_P}_{self.model_name}_deviation_function_v_ind.pkl")
-        OOD_detectors_path = get_file_path(OOD_detectors_package, f"{self.model_name}_{self.T_P}_weighted.pkl")
+        shap_path = get_file_path(f"{self.trained_resource_package}.SHAP", f"{self.model_name}_{self.T_P}_shap_df_default.pkl")
+        feature_importance_path = get_file_path(f"{self.trained_resource_package}.SHAP", f"{self.model_name}_{self.T_P}_feature_importance_default.pkl")
+        Deviation_functions_path = get_file_path(f"{self.trained_resource_package}.Deviation_functions", f"{self.T_P}_{self.model_name}_deviation_function_v_ind.pkl")
+        OOD_detectors_path = get_file_path(f"{self.trained_resource_package}.OOD_detectors", f"{self.model_name}_{self.T_P}_weighted.pkl")
         if os.path.exists(Deviation_functions_path):
             with open(Deviation_functions_path, "rb") as f:
                 self.deviation_function = load_pickle_compat(f)

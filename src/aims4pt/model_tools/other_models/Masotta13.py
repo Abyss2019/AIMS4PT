@@ -11,10 +11,9 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-import aims4pt.model_tools.data.Masotta13 as Masotta13_data
+import aims4pt.model_tools.other_models.data.Masotta13 as Masotta13_data
 from aims4pt.data_tools.compositions import calculate_cation_fractions, cpx_calculation
 from aims4pt.model_tools.conventional_model import conventional_model, iterative_model
-from aims4pt.model_tools.model_registry import register_model
 from aims4pt.toolkit_utils import get_file_path
 from aims4pt.utils import get_oxides_list
 
@@ -122,7 +121,6 @@ class Palk2012(conventional_model):
         return pressure.rename("P_kbar")
 
 
-@register_model
 class Masotta13(iterative_model):
     """Iterate Talk2012 and Palk2012 with output-specific calibration data.
 
@@ -133,6 +131,7 @@ class Masotta13(iterative_model):
     The shared iteration therefore reaches a fixed point after updating T/P.
     """
 
+    trained_resource_package = "aims4pt.model_tools.other_models.trained_model"
     cpx_only_models = {}
     cpx_liq_models = {
         "T_models": {"hydrous": [], "anhydrous": [], "both": ["Talk2012"]},

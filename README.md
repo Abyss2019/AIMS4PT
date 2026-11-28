@@ -102,6 +102,8 @@ AIMS4PT_cpx evaluates and applies published clinopyroxene-based thermobarometers
 
 | Model                      | Model type                               | AIMS4PT class      | Module                                 |
 | -------------------------- | ---------------------------------------- | ------------------ | -------------------------------------- |
+| Putirka et al. (1996) | Clinopyroxene–liquid (P1, T2) | `Putirka1996` | `aims4pt.model_tools.Putirka1996` |
+| Putirka et al. (2003) | Clinopyroxene–liquid (Eq. A, Eq. B) | `Putirka2003` | `aims4pt.model_tools.Putirka2003` |
 | Putirka (2008)             | Clinopyroxene-only; clinopyroxene–liquid | `Putirka_08`       | `aims4pt.model_tools.Putirka_08`       |
 | Neave & Putirka (2017)     | Clinopyroxene–liquid                     | `Neave_Putirka_17` | `aims4pt.model_tools.Neave_Putirka_17` |
 | Petrelli et al. (2020)     | Clinopyroxene-only; clinopyroxene–liquid | `Petrelli20`       | `aims4pt.model_tools.Petrelli20`       |
@@ -126,6 +128,10 @@ Full references for the thermobarometer models are provided below for convenienc
 > Neave, D. A., & Putirka, K. D. (2017). A new clinopyroxene-liquid barometer, and implications for magma storage pressures under Icelandic rift zones. *American Mineralogist*, 102(4), 777–794. https://doi.org/10.2138/am-2017-5968
 
 > Petrelli, M., Caricchi, L., & Perugini, D. (2020). Machine learning thermo-barometry: Application to clinopyroxene-bearing magmas. *Journal of Geophysical Research: Solid Earth*, 125(9), e2020JB020130. https://doi.org/10.1029/2020JB020130
+
+> Putirka, K., Johnson, M., Kinzler, R., Longhi, J., & Walker, D. (1996). Thermobarometry of mafic igneous rocks based on clinopyroxene-liquid equilibria, 0–30 kbar. *Contributions to Mineralogy and Petrology*, 123(1), 92–108. https://doi.org/10.1007/s004100050145
+
+> Putirka, K. D., Mikaelian, H., Ryerson, F., & Shaw, H. (2003). New clinopyroxene-liquid thermobarometers for mafic, evolved, and volatile-bearing lava compositions, with applications to lavas from Tibet and the Snake River Plain, Idaho. *American Mineralogist*, 88(10), 1542–1554. https://doi.org/10.2138/am-2003-1017
 
 > Putirka, K. D. (2008). Thermometers and barometers for volcanic systems. *Reviews in Mineralogy and Geochemistry*, 69(1), 61–120. https://doi.org/10.2138/rmg.2008.69.3
 
