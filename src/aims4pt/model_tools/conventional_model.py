@@ -293,6 +293,10 @@ class iterative_model(ModelManager):
             if not isinstance(P, pd.Series):
                 P = pd.Series(P, index=input_cpx.index, name="P_kbar")
 
+            if getattr(self, "requires_joint_solution", False):
+                valid_pair = np.isfinite(T) & np.isfinite(P)
+                T, P = T.where(valid_pair), P.where(valid_pair)
+
             # Compute relative changes for convergence check
             # Small epsilon to avoid division by zero in pathological cases
             eps_T = 1e-9
@@ -316,13 +320,7 @@ class iterative_model(ModelManager):
                 f"without full convergence (max relative change={stop_criteria_value:.3e})."
             )
 
-            # Recompute final relative changes for each sample
-            eps_T = 1e-9
-            eps_P = 1e-9
-            rel_change_T = np.abs(input_cpx["T_C"] - T) / (np.abs(T) + eps_T)
-            rel_change_P = np.abs(input_cpx["P_kbar"] - P) / (np.abs(P) + eps_P)
-
-            # Element-wise OR for "non-converged" mask
+            # Use the last changes measured before updating the iteration state.
             not_converged = (rel_change_T > self.stop_criteria) | (
                 rel_change_P > self.stop_criteria
             )

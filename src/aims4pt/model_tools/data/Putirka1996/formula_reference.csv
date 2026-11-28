@@ -1,0 +1,96 @@
+cell_in_Cpx_Input_and_Models,column_heading,type,excel_expression_or_constant
+AV15,T(K) P-ind,formula,"=IF(ABS(FC15)>0,10^4/(6.73-0.26*FL15-0.86*LN(FN15)+0.52*LN(DH15)),0)"
+AX15,T(K) P-dep,formula,"=IF(ABS(FC15)>0,10^4/(6.59-0.16*FL15-0.65*LN(FN15)+0.23*LN(DH15)-0.02*AT15),0)"
+AZ15,P(kbar),formula,"=IF(ABS(FC15)>0,-54.3+299*(AX15)/10^4+36.4*(AX15)*FK15/10^4+367*DI15*DD15,0)"
+AH15,T(K),formula,=AX15
+AI15,P(kbar),formula,=AT15
+FC15,Jd,formula,"=IF(EW15<EQ15,EW15,EQ15)"
+FL15,lnK(Jd-DiHd),formula,=LN(FC15*DH15*(DE15+DG15)/(FG15*DI15*DD15))
+FN15,Mg# liq,formula,=DG15/(DG15+DE15)
+DH15,CaO,formula,=(CU15/$CZ15)
+AT15,P(kbar) 1996 P1,formula,=-54.3+299*(AR15)/10^4+36.4*(AR15)*FK15/10^4+367*DI15*DD15
+FK15,lnK(Jd-liq),formula,=LN(FC15/(DB15^2*DI15*DD15))
+DI15,NaO0.5,formula,=(CV15/$CZ15)
+DD15,AlO3/2,formula,=(CQ15/$CZ15)
+EW15,Na,formula,=DV15*$EL15*2
+EQ15,AL(VI),formula,"=IF(ER15-EP15<0,0,ER15-EP15)"
+DE15,FeO,formula,=(CR15/$CZ15)
+DG15,MgO,formula,=(CT15/$CZ15)
+FG15,DiHd (1996),formula,"=IF(EV15-FE15-FD15-FF15>0,EV15-FE15-FD15-FF15,0)"
+CU15,CaO,formula,=L15/CU$10
+CZ15,total,formula,=SUM(CO15:CY15)
+AR15,T(K) Eqn. 34 (liq only),formula,=10^4/(6.39+0.076*Q15-5.55*DH15*DB15-0.386*LN(DG15)-0.046*AT15+2.2*10^-4*(AT15^2))
+DB15,SiO2,formula,=(CO15/$CZ15)
+CV15,NaO0.5,formula,=M15*2/CV$10
+CQ15,AlO3/2,formula,=H15*2/CQ$10
+DV15,NaO0.5,formula,=AA15/CV$10
+EL15,Oxy renorm  factor,formula,=6/EK15
+ER15,Al (total),formula,=DQ15*$EL15*2
+EP15,Al(IV),formula,=2-EN15
+CR15,FeO,formula,=I15/CR$10
+CT15,MgO,formula,=K15/CT$10
+EV15,Ca,formula,=DU15*$EL15
+FE15,CaTi,formula,"=IF(EP15>FD15,(EP15-FD15)/2,0)"
+FD15,CaTs,formula,"=IF(EQ15>EW15,EQ15-EW15,0)"
+FF15,CrCaTs,formula,=EY15/2
+L15,CaO,sample input,
+CU10,CaO,workbook constant,56.0774
+CO15,SiO2,formula,=F15/CO$10
+CY15,PO5/2,formula,=P15*2/CY$10
+CP15,TiO2,formula,=G15/CP$10
+CS15,MnO,formula,=J15/CS$10
+CW15,KO0.5,formula,=N15*2/CW$10
+CX15,CrO3/2,formula,=O15*2/CX$10
+Q15,H2O,sample input,
+M15,Na2O,sample input,
+CV10,NaO0.5,workbook constant,61.9789
+H15,Al2O3,sample input,
+CQ10,AlO3/2,workbook constant,101.961
+AA15,Na2O,sample input,
+EK15,Sum,formula,=SUM(EA15:EJ15)
+DQ15,AlO3/2,formula,=V15/CQ$10
+EN15,Si,formula,=DO15*$EL15
+I15,FeOt,sample input,
+CR10,FeO,workbook constant,71.8464
+K15,MgO,sample input,
+CT10,MgO,workbook constant,40.3044
+DU15,CaO,formula,=Z15/CU$10
+EY15,Cr,formula,=DX15*$EL15*2
+F15,SiO2,sample input,
+CO10,SiO2,workbook constant,60.0843
+P15,P2O5,sample input,
+CY10,PO5/2,formula,=2*30.97+5*15.9994
+G15,TiO2,sample input,
+CP10,TiO2,workbook constant,79.8788
+J15,MnO,sample input,
+CS10,MnO,workbook constant,70.9375
+N15,K2O,sample input,
+CW10,KO0.5,workbook constant,94.196
+O15,Cr2O3,sample input,
+CX10,CrO3/2,formula,=52*2+3*15.9994
+EA15,SiO2,formula,=DO15*2
+EJ15,CrO3/2,formula,=DX15*3
+EB15,TiO2,formula,=DP15*2
+EC15,AlO3/2,formula,=DQ15*3
+ED15,FeO,formula,=DR15
+EE15,MnO,formula,=DS15
+EF15,MgO,formula,=DT15
+EG15,CaO,formula,=DU15
+EH15,NaO0.5,formula,=DV15
+EI15,KO0.5,formula,=DW15
+V15,Al2O3,sample input,
+DO15,SiO2,formula,=T15/CO$10
+Z15,CaO,sample input,
+DX15,CrO3/2,formula,=AC15/CX$10
+DP15,TiO2,formula,=U15/CP$10
+DR15,FeO,formula,=W15/CR$10
+DS15,MnO,formula,=X15/CS$10
+DT15,MgO,formula,=Y15/CT$10
+DW15,KO0.5,formula,=AB15/CW$10
+T15,SiO2,sample input,
+AC15,Cr2O3,sample input,
+U15,TiO2,sample input,
+W15,FeOt,sample input,
+X15,MnO,sample input,
+Y15,MgO,sample input,
+AB15,K2O,sample input,

@@ -71,6 +71,9 @@ class BaseModelManager:
             cpx_test_path: Optional[str] = None,
             liq_training_path: Optional[str] = None,
             liq_test_path: Optional[str] = None,
+            *,
+            cpx_training: Optional[pd.DataFrame] = None,
+            liq_training: Optional[pd.DataFrame] = None,
     ) -> None:
         '''
         The universal function to initialize the model.
@@ -105,23 +108,22 @@ class BaseModelManager:
         if cpx_training_path is not None and not os.path.exists(cpx_training_path):
             return
         if cpx_training_path is not None:
-            with open(cpx_training_path, 'rb') as f:
-                self.X_cpx_training = pd.read_pickle(f)
-                self.X_cpx_all = self.X_cpx_training.copy()
-                target_column = "P_kbar" if self.T_P == "P" else "T_C"
-                self.y_min = self.X_cpx_training[target_column].min()
-                self.y_max = self.X_cpx_training[target_column].max()
-                #2.5% – 97.5%
-                self.y_min_95 = self.X_cpx_training[target_column].quantile(0.025)
-                self.y_max_95 = self.X_cpx_training[target_column].quantile(0.975)
+            cpx_training = pd.read_pickle(cpx_training_path)
+        if cpx_training is not None:
+            self.X_cpx_training = cpx_training
+            self.X_cpx_all = cpx_training.copy()
+            target = cpx_training["P_kbar" if self.T_P == "P" else "T_C"]
+            self.y_min, self.y_max = target.min(), target.max()
+            self.y_min_95, self.y_max_95 = target.quantile([0.025, 0.975])
 
         if liq_training_path is not None:
+            liq_training = pd.read_pickle(liq_training_path)
+        if liq_training is not None:
             from aims4pt.data_tools.rocks import get_TAS_rock_types, get_volcanic_rock_series
-            with open(liq_training_path, 'rb') as f:
-                self.X_liq_training = pd.read_pickle(f)
-                self.X_liq_all = self.X_liq_training.copy()
-                self.rock_types = get_TAS_rock_types(self.X_liq_training)
-                self.volcanic_rock_series = get_volcanic_rock_series(self.X_liq_training)
+            self.X_liq_training = liq_training
+            self.X_liq_all = liq_training.copy()
+            self.rock_types = get_TAS_rock_types(liq_training)
+            self.volcanic_rock_series = get_volcanic_rock_series(liq_training)
         if cpx_test_path is not None:
             with open(cpx_test_path, 'rb') as f:
                 self.X_cpx_test = pd.read_pickle(f)

@@ -8,6 +8,8 @@ from collections.abc import Iterable
 
 
 PRESSURE_MODEL_ABBREVIATIONS = {
+    "Putirka et al., 2003 B; A (cpx_liq)": "Pu03_A",
+    "Putirka et al., 1996 T2; P1 (cpx_liq)": "Pu96_P1",
     "Putirka, 2008 eq32d_T; eq32a_P": "Pu08_32a",
     "Putirka, 2008 eq32d_T; eq32b_P": "Pu08_32b",
     "Putirka, 2008 eq32d_T_hydrousVersion; eq32b_P": "Pu08_32b",
@@ -19,6 +21,8 @@ PRESSURE_MODEL_ABBREVIATIONS = {
 }
 
 TEMPERATURE_MODEL_ABBREVIATIONS = {
+    "Putirka et al., 2003 B; A (cpx_liq)": "Pu03_B",
+    "Putirka et al., 1996 T2; P1 (cpx_liq)": "Pu96_T2",
     "Putirka, 2008 eq32d_T; eq32a_P": "Pu08_32d",
     "Putirka, 2008 eq32d_T; eq32b_P": "Pu08_32d",
     "Putirka, 2008 eq32d_T_hydrousVersion; eq32b_P": "Pu08_32d",

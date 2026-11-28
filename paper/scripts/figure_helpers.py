@@ -1324,9 +1324,12 @@ MODEL_STYLE__nb00_c24 = {
     "NP17": {
         "color": "#8B0000",
         "plot_order": 7,
+        "layer": 3.0,
         "group": "small",
         "group_label": "Small group (0 < N < 500)",
     },
+    "Pu96 P1": {"color": "#318FC4", "plot_order": 8, "layer": 3.9, "group": "small", "group_label": "Small group (0 < N < 500)"},
+    "Pu03 A": {"color": "#E69A28", "plot_order": 9, "layer": 2.1, "group": "small", "group_label": "Small group (0 < N < 500)"},
 }
 MODEL_STYLE_LOOKUP__nb00_c24 = {
     key.casefold(): key for key in MODEL_STYLE__nb00_c24
@@ -1485,6 +1488,9 @@ def make_group_style__nb00_c24(names, global_color_map, name2n=None):
             marker=MARKERS_CYCLE__nb00_c24[i % len(MARKERS_CYCLE__nb00_c24)],
             filled=not (min_n is not None and name2n is not None and name2n.get(name) == min_n),
         )
+        model_style = _get_model_style__nb00_c24(name)
+        if model_style and "layer" in model_style:
+            style[name]["layer"] = model_style["layer"]
     return style
 
 def _canonical_tas_segment__nb00_c24(p0, p1):
@@ -1566,6 +1572,8 @@ def _style_tas_boundary_artists__nb00_c24(lines, collections, *, zorder=50, line
 
 def _scatter_model_xy__nb00_c24(ax, x, y, style, scatter_style):
     plot_style = dict(scatter_style)
+    if "layer" in style:
+        plot_style["zorder"] = style["layer"]
     marker = style["marker"]
     color = style["color"]
     if style.get("filled", True):
@@ -1709,7 +1717,7 @@ def plot_tp_scatter_hull__nb00_c24(
                 lw=hull_lw,
                 ls="--",
                 alpha=hull_alpha,
-                zorder=hull_zorder,
+                zorder=st["layer"] + 0.2 if "layer" in st else hull_zorder,
             )
         except QhullError:
             pass
@@ -1768,12 +1776,13 @@ def plot_tp_binned_median_trend__nb00_c24(
             markerfacecolor=c,          # model color fill
             markeredgecolor='0.08',     # dark outline
             markeredgewidth=marker_edge_w,
-            zorder=10
+            zorder=st["layer"] + 0.4 if "layer" in st else 10,
         )
 
 def add_legend_fixed_ul__nb00_c24(ax, names, name2style, name2n):
     handles, labels = [], []
-    for n in names:
+    # List the foreground data first; keep the existing order for other groups.
+    for n in sorted(names, key=lambda key: -name2style[key].get("layer", 0)):
         st = name2style[n]
         label_name = _resolve_model_style_key__nb00_c24(n) or n
         handles.append(
@@ -1919,7 +1928,7 @@ def plot_cpx_pair__nb00_c27(ax, model_names, name2model, name2style, georoc_df_c
             yi,
             c=[style["color"]],
             marker=style["marker"],
-            **MODEL_SCATTER_STYLE__nb00_c27,
+            **(MODEL_SCATTER_STYLE__nb00_c27 | {"zorder": style.get("layer", MODEL_SCATTER_STYLE__nb00_c27["zorder"])}),
         )
 
     return gx.size
@@ -1943,7 +1952,8 @@ def add_cpx_legend_fixed_ul__nb00_c27(
         )
         labels.append(f"GEOROC (N={georoc_n})")
 
-    for name in names:
+    # List the foreground data first; keep the existing order for other groups.
+    for name in sorted(names, key=lambda key: -name2style[key].get("layer", 0)):
         style = name2style[name]
         handles.append(
             Line2D([0], [0], marker=style["marker"], linestyle="None",
@@ -2108,7 +2118,7 @@ def add_cpx_legend_fixed_ul__nb00_c28(
         )
         labels.append(f"GEOROC (N={georoc_n})")
 
-    for name in names:
+    for name in sorted(names, key=lambda key: -name2style[key].get("layer", 0)):
         style = name2style[name]
         handles.append(
             Line2D([0], [0], marker=style["marker"], linestyle="None",
@@ -2354,14 +2364,14 @@ def plot_shap_summary_cpx_only_vs_cpx_liq__nb03_c05(
             _add_panel_letter__nb03_c05(ax, letter)
             letter_i += 1
 
-    # ---- x-axis labels only on last row (for active axes) ----
-    for r in range(nrows):
-        for c in range(ncols):
-            ax = axes[r, c]
-            if not ax.has_data():
-                continue
-            if r != (nrows - 1):
-                ax.set_xlabel("")
+    # Place units below the last occupied panel in each column.
+    for column in axes.T:
+        occupied = [axis for axis in column if axis.has_data()]
+        for axis in occupied[:-1]:
+            axis.set_xlabel("")
+        if occupied:
+            unit = "kbar" if model_list[0].T_P == "P" else "°C"
+            occupied[-1].set_xlabel(f"SHAP value ({unit})")
 
     # layout: leave a bit of top room for block titles
     plt.tight_layout(rect=[0, 0, 1, 0.965])

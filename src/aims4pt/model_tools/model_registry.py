@@ -7,6 +7,8 @@ import importlib
 MODEL_REGISTRY: dict = {}
 
 ALL_MODELS_MODULES = [
+    "aims4pt.model_tools.Putirka1996",
+    "aims4pt.model_tools.Putirka2003",
     "aims4pt.model_tools.Putirka_08",
     "aims4pt.model_tools.Neave_Putirka_17",
     "aims4pt.model_tools.Petrelli20",
@@ -36,7 +38,7 @@ def initial_iterative_model(
     cpx_only: bool,
     T_P: str,
     iteration_max: int = 100,
-    stop_criteria: float = 1e-2,
+    stop_criteria: float | None = None,
 ):
     '''
     Initialize a list of iterative model with given parameters.
@@ -56,6 +58,8 @@ def initial_iterative_model(
     3. if no models found, use anhydrous models.
     4. initial all possible combinations of T model and P model.
     '''
+    if stop_criteria is None:
+        stop_criteria = getattr(model_class, "default_stop_criteria", 1e-2)
     final_model_list = []
 
     all_model_dict = model_class.cpx_only_models if cpx_only else model_class.cpx_liq_models
