@@ -17,6 +17,8 @@ LEGEND_FONT_SIZE = 13
 # separate because iterative models share the same model_name for paired P-T
 # equations while Table 1 assigns different abbreviations to the P and T sides.
 PRESSURE_MODEL_ABBREVIATIONS = {
+    "Putirka et al., 1996 T2; P1 (cpx_liq)": "Pu96_P1",
+    "Putirka et al., 2003 B; A (cpx_liq)": "Pu03_A",
     # cpx-only
     "Putirka, 2008 eq32d_T; eq32a_P": "Pu08_32a",
     "Putirka, 2008 eq32d_T; eq32b_P": "Pu08_32b",
@@ -40,6 +42,8 @@ PRESSURE_MODEL_ABBREVIATIONS = {
 }
 
 TEMPERATURE_MODEL_ABBREVIATIONS = {
+    "Putirka et al., 1996 T2; P1 (cpx_liq)": "Pu96_T2",
+    "Putirka et al., 2003 B; A (cpx_liq)": "Pu03_B",
     # cpx-only
     "Putirka, 2008 eq32d_T; eq32a_P": "Pu08_32d",
     "Putirka, 2008 eq32d_T; eq32b_P": "Pu08_32d",
