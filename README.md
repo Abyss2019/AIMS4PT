@@ -60,7 +60,7 @@ For routine application of the AIMS4PT_cpx framework described in the manuscript
 4. Check the cells marked as `Input required`, including whether clinopyroxene–liquid thermobarometers should be evaluated, the project name, and optional melt TAS information.
 5. After execution, results are written to `report_output/<project_name>/`, including Excel reports and intermediate cache files.
 
-Most users do not need to run the notebooks in `paper/notebooks/`.
+Most users do not need to run the notebooks in `paper/notebooks/`. For manuscript analyses, see the [paper notebook guide](paper/notebooks/README.md) for the workflow and GEOROC data download instructions.
 
 ### Graphical Web Interface
 
