@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - codex/macos-arm64
+      - 'release/**'
     tags:
       - "v*"
 
