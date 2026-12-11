@@ -39,6 +39,8 @@ class SessionData:
     model_pool_errors: dict[str, str] = field(default_factory=dict)
     results: dict[str, CalculationResult] = field(default_factory=dict)
 
+    selected_studies: frozenset[str] | None = None
+
     @property
     def warning_count(self) -> int:
         return len(self.validation.warnings)

@@ -22,6 +22,8 @@ async def calculate(
     session_id: str,
     calculation_key: str,
     melt_tas_fields: str | None = Form(default=None),
+    choose_studies: bool = Form(default=False),
+    study: list[str] | None = Form(default=None),
 ):
     """Run one calculation and redisplay the session page."""
     session = get_session(session_id)
@@ -37,7 +39,9 @@ async def calculate(
         )
 
     try:
-        result = await run_calculation_async(session, calculation_key, melt_tas_fields)
+        selection = frozenset(study or ()) if choose_studies else None
+        session.selected_studies = selection
+        result = await run_calculation_async(session, calculation_key, melt_tas_fields, selection)
         session = store_result(session_id, result)
     except Exception as exc:
         logger.exception(

@@ -336,7 +336,7 @@ def validate_workbook_bytes(file_bytes: bytes) -> ValidationResult:
         _add_message(
             messages,
             "Warning",
-            "Some missing oxide values were filled with 0.",
+            "Missing oxide values were set to 0.",
             rows=_format_excel_rows(sorted(missing_oxide_rows)),
             columns=sorted(missing_oxide_columns),
         )

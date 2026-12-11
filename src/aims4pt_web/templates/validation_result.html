@@ -1,6 +1,5 @@
 {% extends "base.html" %}
 
-{% block title %}AIMS4PT_cpx Session{% endblock %}
 
 {% block content %}
 {% if error_message %}
@@ -13,12 +12,12 @@
       <p class="section-kicker mb-1">Step 2</p>
       <h1 class="h4 mb-1">Input validation</h1>
       {% if validation.is_valid %}
-        <p class="text-secondary mb-0">Input passed validation. Review warnings before running calculations.</p>
+        <p class="text-secondary mb-0">{% if validation.warnings %}File checked with warnings. Review below before running.{% else %}File checked. Ready to run.{% endif %}</p>
       {% else %}
-        <p class="text-secondary mb-0">Input validation failed. Please fix the errors below and upload the file again.</p>
+        <p class="text-secondary mb-0">Input validation failed. Please fix the errors below and select the file again.</p>
       {% endif %}
     </div>
-    <a class="btn btn-outline-secondary" href="/">Back to step 1</a>
+    <a class="btn btn-outline-secondary" href="/">Choose another file</a>
   </div>
   {% include "validation_table.html" %}
 </section>

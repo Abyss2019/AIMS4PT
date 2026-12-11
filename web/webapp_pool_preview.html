@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AIMS4PT_cpx Session</title>
+    <style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif}h1,h2,h3,p{margin:0}.container-xl{max-width:1140px;margin:auto;padding:0 12px}.navbar>.container-xl,.d-flex{display:flex;align-items:center;justify-content:space-between}.navbar{padding:12px}.navbar-brand{font-size:20px;color:inherit;text-decoration:none}.py-4{padding-top:24px;padding-bottom:24px}.mb-4{margin-bottom:24px}.mb-3{margin-bottom:16px}.mb-1{margin-bottom:4px}.h4{font-size:24px}.h5{font-size:20px}.text-secondary{color:#58646b}.small{font-size:14px}.btn{font:inherit;padding:5px 10px;border:1px solid #aeb8bd;border-radius:5px;background:white;color:#52626a}.btn-primary{background:#0d6efd;color:white}.btn:disabled{opacity:.62}.alert{padding:12px;border-radius:5px;background:#d1e7dd}.table{width:100%;border-collapse:collapse;text-align:left}.table th,.table td{padding:6px;border-bottom:1px solid #dee2e6}.table-light{background:#f8f9fa}.fw-semibold{font-weight:600}.table-responsive{overflow:auto}
+body {
+  background:
+    linear-gradient(180deg, #eef4f8 0, #f7f8fa 16rem),
+    #f7f8fa;
+  color: #1f2933;
+}
+
+.app-navbar {
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid #d8e1e8;
+  backdrop-filter: blur(10px);
+}
+
+.hero-panel {
+  background: #0f2f3a;
+  border: 1px solid #153d4a;
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 2rem;
+}
+
+.display-title {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.02;
+}
+
+.hero-copy {
+  color: #dbe7ec;
+  font-size: 1.05rem;
+  max-width: 48rem;
+}
+
+.panel,
+.result-panel {
+  background: #ffffff;
+  border: 1px solid #d8e1e8;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(15, 47, 58, 0.08);
+  padding: 1.25rem;
+}
+
+.summary-line {
+  color: #384252;
+  font-size: 0.95rem;
+}
+
+.section-kicker {
+  color: #55707d;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-panel .section-kicker {
+  color: #9fc7d2;
+}
+
+.table-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.table-scroll {
+  max-height: 28rem;
+}
+
+.table th,
+.table td {
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.action-table td,
+.action-table th {
+  padding-bottom: 0.8rem;
+  padding-top: 0.8rem;
+}
+
+.votes-table {
+  max-width: 42rem;
+}
+.pool{border:1px solid #d8e1e8;border-radius:8px;padding:16px 18px;margin-bottom:20px}.pool h2{font-size:1.08rem;margin:0}.pool p{font-size:.9rem;color:#526773;margin:4px 0 14px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:24px}.columns h3{font-size:.94rem;font-weight:650;margin:0 0 6px}.columns label{display:flex;align-items:center;gap:9px;padding:3px 0;cursor:pointer;font-size:.92rem}.columns input{accent-color:#146984;width:16px;height:16px}.status{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #dde5e9;padding-top:8px;margin-top:10px;color:#506570;font-size:.87rem}.status button{background:white;border:1px solid #bccbd1;border-radius:4px;padding:3px 10px;color:#355865}.status button:disabled{opacity:.55}@media(max-width:620px){.columns{grid-template-columns:1fr;gap:12px}.navbar-text{display:none}} .pool{padding:0}.pool summary{display:flex;align-items:center;gap:10px;cursor:pointer;padding:14px 18px;list-style:none}.pool summary::-webkit-details-marker{display:none}.pool summary::before{content:"";width:8px;height:8px;flex:none;border:solid #416572;border-width:0 2px 2px 0;transform:rotate(-45deg)}.pool[open] summary::before{transform:rotate(45deg)}.pool summary output{margin-left:auto;color:#526773;font-size:.85rem}.pool summary:focus-visible{outline:2px solid #226d82}.pool-body{padding:0 18px 14px}.pool .status{justify-content:flex-end}@media(max-width:600px){.pool summary{flex-wrap:wrap}.pool summary output{width:100%;padding-left:18px}} </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg app-navbar">
+      <div class="container-xl">
+        <a class="navbar-brand fw-semibold" aria-disabled="true">AIMS4PT_cpx</a>
+        <span class="navbar-text small text-secondary">Clinopyroxene thermobarometry calculator</span>
+      </div>
+    </nav>
+    <main class="container-xl py-4">
+      
+
+
+<section class="panel mb-4">
+  <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3">
+    <div>
+      <p class="section-kicker mb-1">Step 2</p>
+      <h1 class="h4 mb-1">Input validation</h1>
+      
+        <p class="text-secondary mb-0">Input passed validation. Review warnings before running calculations.</p>
+      
+    </div>
+    <a class="btn btn-outline-secondary" aria-disabled="true">Back to step 1</a>
+  </div>
+  
+  <div class="table-responsive">
+    <table class="table table-sm table-bordered align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th scope="col">Level</th>
+          <th scope="col">Message</th>
+          <th scope="col">Rows</th>
+          <th scope="col">Columns</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+          <tr>
+            <td>
+              <span class="badge text-bg-warning">
+                Warning
+              </span>
+            </td>
+            <td>Some missing oxide values were filled with 0.</td>
+            <td>3, 4, 5, 6, 7</td>
+            <td>Cr2O3_cpx, Cr2O3_liq</td>
+          </tr>
+        
+      </tbody>
+    </table>
+  </div>
+
+
+</section>
+
+
+  <section class="panel">
+  <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3">
+    <div>
+      <p class="section-kicker mb-1">Step 3</p>
+      <h2 class="h5 mb-1">Calculations</h2>
+      <p class="text-secondary mb-0">Run one calculation at a time. Reports become available after completion.</p>
+    </div>
+  </div>
+  
+  <form method="post" data-loading-form>
+    
+
+    <details class="pool"><summary><strong>Thermobarometers considered for calculation</strong><output aria-live="polite"></output></summary><div class="pool-body"><p>Check a publication to include its models when estimating pressure or temperature. Uncheck it to leave those models out. Each calculation uses only models that apply to your input data.</p>
+<div class="columns">
+<div><h3>Conventional models</h3>
+<label><input type="checkbox" checked>Putirka et al. (1996)</label>
+<label><input type="checkbox" checked>Putirka et al. (2003)</label>
+<label><input type="checkbox" checked>Putirka (2008)</label>
+<label><input type="checkbox" checked>Neave &amp; Putirka (2017)</label>
+<label><input type="checkbox">Brugman &amp; Till (2019)</label>
+<label><input type="checkbox" checked>Wang et al. (2021)</label></div>
+<div><h3>Machine learning models</h3>
+<label><input type="checkbox" checked>Petrelli et al. (2020)</label>
+<label><input type="checkbox" checked>Higgins et al. (2021)</label>
+<label><input type="checkbox" checked>Jorgenson et al. (2022)</label>
+<label><input type="checkbox" checked>Chicchi et al. (2023)</label>
+<label><input type="checkbox" checked>Ágreda-López et al. (2024)</label></div>
+</div><div class="status"><button type="button">Select all</button></div></div></details><div class="table-responsive">
+      <table class="table table-sm align-middle action-table mb-0">
+        <thead class="table-light">
+          <tr>
+            <th scope="col">Calculation</th>
+            <th scope="col">Run</th>
+            <th scope="col">Report</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            
+            
+            <tr>
+              <td>
+                <div class="fw-semibold">Cpx-only barometers</div>
+                
+              </td>
+              <td>
+                <button
+                  class="btn btn-primary btn-sm"
+                  type="button" disabled title="Preview only"
+                  formaction="/calculate/preview/cpx_only_P"
+                  data-loading-text="Running..."
+                  >
+                  Run
+                </button>
+              </td>
+              <td>
+                
+                  <button class="btn btn-outline-secondary btn-sm" type="button" disabled>Download report</button>
+                
+              </td>
+            </tr>
+          
+            
+            
+            <tr>
+              <td>
+                <div class="fw-semibold">Cpx-only thermometers</div>
+                
+              </td>
+              <td>
+                <button
+                  class="btn btn-primary btn-sm"
+                  type="button" disabled title="Preview only"
+                  formaction="/calculate/preview/cpx_only_T"
+                  data-loading-text="Running..."
+                  >
+                  Run
+                </button>
+              </td>
+              <td>
+                
+                  <button class="btn btn-outline-secondary btn-sm" type="button" disabled>Download report</button>
+                
+              </td>
+            </tr>
+          
+            
+            
+            <tr>
+              <td>
+                <div class="fw-semibold">Cpx-liquid barometers</div>
+                
+              </td>
+              <td>
+                <button
+                  class="btn btn-primary btn-sm"
+                  type="button" disabled title="Preview only"
+                  formaction="/calculate/preview/cpx_liq_P"
+                  data-loading-text="Running..."
+                  >
+                  Run
+                </button>
+              </td>
+              <td>
+                
+                  <button class="btn btn-outline-secondary btn-sm" type="button" disabled>Download report</button>
+                
+              </td>
+            </tr>
+          
+            
+            
+            <tr>
+              <td>
+                <div class="fw-semibold">Cpx-liquid thermometers</div>
+                
+              </td>
+              <td>
+                <button
+                  class="btn btn-primary btn-sm"
+                  type="button" disabled title="Preview only"
+                  formaction="/calculate/preview/cpx_liq_T"
+                  data-loading-text="Running..."
+                  >
+                  Run
+                </button>
+              </td>
+              <td>
+                
+                  <button class="btn btn-outline-secondary btn-sm" type="button" disabled>Download report</button>
+                
+              </td>
+            </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </form>
+</section>
+
+
+
+
+    </main>
+    <script>
+const boxes = [...document.querySelectorAll('input')];
+const reset = document.querySelector('.pool button');
+function update() {
+  const count = boxes.filter(box => box.checked).length;
+  document.querySelector('output').textContent = count
+    ? count + ' / ' + boxes.length + ' publications selected'
+    : 'Select at least one publication.';
+  reset.disabled = count === boxes.length;
+}
+document.querySelector('.columns').addEventListener('change', update);
+reset.onclick = () => {
+  for (const box of boxes) box.checked = true;
+  update();
+};
+update();
+</script>
+  </body>
+</html>

@@ -3,7 +3,7 @@
     <div>
       <p class="section-kicker mb-1">Step 3</p>
       <h2 class="h5 mb-1">Calculations</h2>
-      <p class="text-secondary mb-0">Run one calculation at a time. Reports become available after completion.</p>
+      <p class="text-secondary mb-0">Run a calculation below to generate a report.</p>
     </div>
   </div>
   {% if not session.has_liquid %}
@@ -41,6 +41,21 @@
       </div>
     {% endif %}
 
+    <details class="candidate-pool border rounded p-3 mb-3">
+      <summary><strong>Candidate models</strong> <output class="small text-secondary float-end" aria-live="polite">{{ selected_studies|length }} of {{ available_studies|length }} selected</output></summary>
+      <p class="text-secondary mt-2 mb-2">Uncheck a study to exclude its models.</p>
+      <input type="hidden" name="choose_studies" value="true">
+      <div class="row g-3">
+        {% for group, studies in study_groups.items() %}
+          <div class="col-sm-6"><h3 class="h6">{{ group }}</h3>
+            {% for key, citation in studies.items() if key in available_studies %}
+              <label class="d-block mb-1"><input type="checkbox" name="study" value="{{ key }}" {% if key in selected_studies %}checked{% endif %}> {{ citation }}</label>
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+      <button class="btn btn-outline-secondary btn-sm mt-2" type="button" data-select-all>Select all</button>
+    </details>
     <div class="table-responsive">
       <table class="table table-sm align-middle action-table mb-0">
         <thead class="table-light">
@@ -67,6 +82,7 @@
                   type="submit"
                   formaction="/calculate/{{ session.session_id }}/{{ spec.key }}"
                   data-loading-text="Running..."
+                  data-studies="{{ studies_by_action.get(spec.key, [])|join(' ') }}"
                   {% if liquid_blocked %}disabled{% endif %}>
                   Run
                 </button>

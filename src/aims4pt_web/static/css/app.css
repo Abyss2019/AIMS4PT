@@ -83,3 +83,18 @@ body {
 .votes-table {
   max-width: 42rem;
 }
+
+.app-navbar > .container-xl {
+  justify-content: flex-start;
+  gap: 0.25rem 1.25rem;
+}
+
+.candidate-pool summary,
+.candidate-pool label {
+  cursor: pointer;
+}
+
+.candidate-pool input[type="checkbox"] {
+  accent-color: #176979;
+  margin-right: 0.3rem;
+}

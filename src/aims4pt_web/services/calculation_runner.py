@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from aims4pt.reporting.excel import build_report_payload
 from aims4pt_web.config import settings
 from aims4pt_web.services.input_validation import CPX_OXIDE_COLUMNS, LIQUID_OXIDE_COLUMNS
+from aims4pt_web.services.studies import study_key
 from aims4pt_web.services.memory import log_memory
 from aims4pt_web.services.report_builder import write_payload_to_bytes
 from aims4pt_web.services.session_store import CalculationResult, SessionData
@@ -171,13 +172,14 @@ async def run_calculation_async(
     session: SessionData,
     calculation_key: str,
     melt_tas_fields: str | None = None,
+    selected_studies: frozenset[str] | None = None,
 ) -> CalculationResult:
     """Run one calculation under the configured concurrency limit."""
     async with calculation_semaphore:
         if settings.enable_r_models:
-            return run_calculation(session, calculation_key, melt_tas_fields)
+            return run_calculation(session, calculation_key, melt_tas_fields, selected_studies)
         return await asyncio.to_thread(
-            run_calculation, session, calculation_key, melt_tas_fields
+            run_calculation, session, calculation_key, melt_tas_fields, selected_studies
         )
 
 
@@ -185,6 +187,7 @@ def run_calculation(
     session: SessionData,
     calculation_key: str,
     melt_tas_fields: str | None = None,
+    selected_studies: frozenset[str] | None = None,
 ) -> CalculationResult:
     """Run one completed AIMS4PT workflow and build its report payload."""
     spec = get_calculation_spec(calculation_key)
@@ -225,6 +228,11 @@ def run_calculation(
         if not model_pool:
             raise RuntimeError(f"No models are available for {spec.label}.")
 
+        if selected_studies is not None:
+            model_pool = [model for model in model_pool if study_key(model) in selected_studies]
+            if not model_pool:
+                raise ValueError(f"Select at least one study with a model for {spec.label}.")
+
         workflow, model_pool, skipped_models = _predict_with_environment_fallback(
             workflow_thermobarometry,
             model_pool,
@@ -233,7 +241,6 @@ def run_calculation(
             spec,
             parsed_tas_fields,
         )
-        session.model_pools[spec.key] = model_pool
 
         payload = build_report_payload(
             workflow_obj=workflow,

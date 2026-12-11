@@ -1,19 +1,10 @@
 {% extends "base.html" %}
 
-{% block title %}AIMS4PT_cpx Calculator{% endblock %}
 
 {% block content %}
-<section class="hero-panel mb-4">
-  <div>
-    <h1 class="display-title mb-2">AIMS4PT_cpx</h1>
-    <p class="hero-copy mb-0">
-      A user-friendly web interface for AIMS4PT_cpx, an AI-assisted framework for clinopyroxene-based pressure-temperature estimation.
-    </p>
-  </div>
-  {% if error_message %}
-    <div class="alert alert-danger mt-3 mb-0" role="alert">{{ error_message }}</div>
-  {% endif %}
-</section>
+{% if error_message %}
+  <div class="alert alert-danger" role="alert">{{ error_message }}</div>
+{% endif %}
 
 <div class="row g-4 align-items-stretch">
   <section class="col-12">
@@ -21,8 +12,8 @@
       <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3">
         <div>
           <p class="section-kicker mb-1">Step 1</p>
-          <h2 class="h5 mb-1">Upload input file</h2>
-          <p class="text-secondary mb-0">Only .xlsx files are accepted. Files are read in memory.</p>
+          <h2 class="h5 mb-1">Select input file</h2>
+          <p class="text-secondary mb-0">Choose an Excel file (.xlsx) matching the input template.</p>
         </div>
         <a class="btn btn-outline-primary" href="/template">Download input template</a>
       </div>
@@ -30,9 +21,8 @@
         <div class="mb-3">
           <label for="file" class="form-label">Excel input file</label>
           <input class="form-control form-control-lg" type="file" id="file" name="file" accept=".xlsx" required>
-          <div class="form-text">Maximum upload size: {{ settings.max_upload_mb }} MB.</div>
         </div>
-        <button class="btn btn-primary btn-lg" type="submit" data-loading-text="Validating...">Validate input</button>
+        <button class="btn btn-primary btn-lg" type="submit" data-loading-text="Checking...">Load &amp; check</button>
       </form>
     </div>
   </section>

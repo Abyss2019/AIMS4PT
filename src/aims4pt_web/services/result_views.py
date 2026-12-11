@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import pandas as pd
 
+from aims4pt_web.services.studies import STUDY_GROUPS, study_key
 from aims4pt_web.services.session_store import CalculationResult, SessionData
 
 
@@ -56,7 +57,16 @@ def result_view(result: CalculationResult) -> dict:
 
 def build_session_context(session: SessionData, error_message: str | None = None) -> dict:
     """Build a complete template context from one cached session."""
+    studies_by_action = {
+        key: sorted({study_key(model) for model in pool})
+        for key, pool in session.model_pools.items()
+    }
+    available = {study for studies in studies_by_action.values() for study in studies}
     return {
+        "study_groups": STUDY_GROUPS,
+        "studies_by_action": studies_by_action,
+        "available_studies": available,
+        "selected_studies": available if session.selected_studies is None else session.selected_studies & available,
         "session": session,
         "validation": session.validation,
         "results": [result_view(result) for result in session.results.values()],
