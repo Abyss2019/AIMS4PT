@@ -142,7 +142,7 @@ def preprocessing_cpx(df, suppress_warnings=False):
     M['Ca'] = M['Ca'] - df_comp[colcomp[0]]
     if len(T) != len(M):
         warnings.warn(
-            "预警: T 和 M 的行数不一致，结果可能不可靠，但继续运行。",
+            "T and M have different row counts. Results may be unreliable. Continuing.",
             UserWarning
         )
     # computation of 2nd, 3th, 4th and 5th components ('CaTs','Es','CaCrTs','NaCrSi2O6')
@@ -150,12 +150,12 @@ def preprocessing_cpx(df, suppress_warnings=False):
     R1 = pd.Series(0.0, index=M.index)
     valid = M['Al'] > 0
     R1.loc[valid] = M.loc[valid, 'Fe3'] / M.loc[valid, 'Al']
-    assert len(R1) == len(T), f"R1 与 T 行数不一致: {len(R1)} vs {len(T)}"
+    assert len(R1) == len(T), f"R1 and T have different row counts: {len(R1)} vs {len(T)}"
 
 
     if len(T) != len(M):
         warnings.warn(
-            "预警: T 和 M 的行数不一致（后续检查），继续运行。",
+            "T and M still have different row counts. Continuing.",
             UserWarning
         )
     # if T.index.equals(M.index):
@@ -174,12 +174,12 @@ def preprocessing_cpx(df, suppress_warnings=False):
         mask = M_al.to_numpy() > T_al.to_numpy()
         df_comp.loc[mask, colcomp[1]] = T_al[mask]
     except ValueError as e:
-        # 可选：列出前几条不一致的行
+        # Optionally list the first few mismatched rows.
         print(">> R1.shape:", R1.shape)
 
     if len(T) != len(M):
         warnings.warn(
-            "预警: T 和 M 的行数不一致，再次检查，继续运行。",
+            "T and M have different row counts on recheck. Continuing.",
             UserWarning
         )
     df_comp[colcomp[1]][M['Al'] <= T['Al'] / (R1 + 1)] = M['Al']
@@ -230,7 +230,7 @@ def preprocessing_cpx(df, suppress_warnings=False):
     R2 = pd.Series(0.0, index=M.index)
     valid2 = M['Mg'] > 0
     R2.loc[valid2] = M.loc[valid2, 'Fe2'] / M.loc[valid2, 'Mg']
-    assert len(R2) == len(T), f"R2 与 T 行数不一致: {len(R2)} vs {len(T)}"
+    assert len(R2) == len(T), f"R2 and T have different row counts: {len(R2)} vs {len(T)}"
 
 
     df_comp[colcomp[7]][M['Mg'] > M['Ca'] / (R2 + 1)] = M['Ca'] / (R2 + 1)

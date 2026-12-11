@@ -10,7 +10,7 @@ def convert_h5_to_savedmodel(h5_path):
     # remove original .h5 file
     os.remove(original_path)
 
-# 示例：遍历当前文件夹中所有 .h5 文件
+# Example: iterate over all .h5 files in the current directory.
 for file in os.listdir('.'):
     if file.endswith('.h5'):
         try:

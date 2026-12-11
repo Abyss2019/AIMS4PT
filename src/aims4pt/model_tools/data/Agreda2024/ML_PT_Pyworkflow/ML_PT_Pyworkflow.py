@@ -419,7 +419,7 @@ def P_T_predictors(output, model):
     """
     base_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'models')
 
-    # 例如 Model_cpx_only_P_bias
+    # For example, Model_cpx_only_P_bias
     filename_prefix = f"Model_{model}_{output[0]}_bias"
 
     scaler_path = os.path.join(base_dir, f"{filename_prefix}.joblib")

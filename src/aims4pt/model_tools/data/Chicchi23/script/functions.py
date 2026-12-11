@@ -186,7 +186,7 @@ def easy_predict(data, T_P,  dir):
     return mean
 
 
-# 全局缓存：key -> list[tf.keras.Model]
+# Global cache: key -> list[tf.keras.Model]
 _MODEL_CACHE = {}
 
 def _get_model_spec(T_P: str):
